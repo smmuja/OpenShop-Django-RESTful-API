@@ -13,8 +13,8 @@ class Product(models.Model):
     description = models.TextField(blank=True, null=True)
     shop = models.CharField(max_length=255)
     location = models.CharField(max_length=255)
-    
-    price = models.DecimalField(max_digits=12, decimal_places=2)
+
+    price = models.PositiveIntegerField()
     discount = models.IntegerField(default=0)
     
     category = models.CharField(max_length=100)
