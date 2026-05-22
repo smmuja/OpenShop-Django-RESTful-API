@@ -3,6 +3,8 @@ from rest_framework.response import Response
 from rest_framework import status
 from openshop_app.serializers import ProductSerializer
 from openshop_app.models import Product
+from django.http import Http404
+
 
 class ProductList(APIView):
     def post(self, request):
@@ -20,3 +22,18 @@ class ProductList(APIView):
         return Response({
             "products": serializer.data
         }, status=status.HTTP_200_OK)
+    
+
+
+
+class ProductDetail(APIView):
+    def get_object(self, pk):
+        try:
+            return Product.objects.get(pk=pk)
+        except Product.DoesNotExist:
+            raise Http404
+
+    def get(self, request, pk):
+        product = self.get_object(pk)
+        serializer = ProductSerializer(product, context={'request': request})  # Pass request context
+        return Response(serializer.data)
