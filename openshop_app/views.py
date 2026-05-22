@@ -23,9 +23,14 @@ class ProductList(APIView):
         # Look for 'name' in the query parameters (?name=...)
         name_query = request.query_params.get('name', None)
 
+        location_query = request.query_params.get('location', None)
+
         # Filter the queryset if the parameter exists
         if name_query:
             products = products.filter(name__icontains=name_query)
+
+        if location_query:
+            products = products.filter(location__icontains=location_query)
 
         serializer = ProductSerializer(products, many=True, context={'request': request})  # Pass request context
         return Response({
