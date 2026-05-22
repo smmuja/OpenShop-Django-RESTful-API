@@ -12,3 +12,11 @@ class ProductList(APIView):
             return Response(product.data, status=status.HTTP_201_CREATED)
 
         return Response(product.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+
+    def get(self, request):
+        products = Product.objects.all()
+        serializer = ProductSerializer(products, many=True, context={'request': request})  # Pass request context
+        return Response({
+            "products": serializer.data
+        }, status=status.HTTP_200_OK)
