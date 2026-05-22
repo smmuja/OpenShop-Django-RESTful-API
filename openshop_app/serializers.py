@@ -38,6 +38,12 @@ class ProductSerializer(serializers.HyperlinkedModelSerializer):
                 "action": "GET",
                 "types": ["application/json"]
             },
+            {
+                "rel": "self",
+                "href": reverse('product-detail', kwargs={'pk': obj.pk}, request=request),
+                "action": "PUT",
+                "types": ["application/json"]
+            },
          
         ]
 
